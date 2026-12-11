@@ -70,12 +70,14 @@ if (bankStart < 0 || bankEnd <= bankStart) {
   }
   if (questions.length !== 47) errors.push('Expected 47 questions in the full bank, found ' + questions.length + '.');
   const seen = new Set();
+  const answerPositions = [0, 0, 0, 0];
   const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase().replace(/[ 　、。！？「」『』（）()【】・,:：;；]/g, '');
   for (const [i, q] of questions.entries()) {
     const label = 'Full bank question ' + (i + 1);
     if (!q.q.trim()) errors.push(label + ': missing prompt.');
     if (q.choices.length !== 4 || q.choices.some(x => !x.trim())) errors.push(label + ': expected four non-empty choices.');
     if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) errors.push(label + ': invalid answer index.');
+    else answerPositions[q.answer]++;
     const statedAnswer = q.explanation.match(/正解は([A-D])/);
     if (statedAnswer && q.answer !== statedAnswer[1].charCodeAt(0) - 65) errors.push(label + ': explanation answer label does not match answer index.');
     if (!q.explanation.trim()) errors.push(label + ': missing explanation.');
@@ -83,6 +85,7 @@ if (bankStart < 0 || bankEnd <= bankStart) {
     if (seen.has(prompt)) errors.push(label + ': duplicate normalized prompt.');
     seen.add(prompt);
   }
+  if (Math.max(...answerPositions) - Math.min(...answerPositions) > 1) errors.push('Full-bank answer positions must be balanced A-D; found ' + answerPositions.join(','));
   if (!index.includes('制限時間：90分')) errors.push('Common-test mode must use the 90-minute official duration.');
 }
 
