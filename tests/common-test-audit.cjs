@@ -76,6 +76,8 @@ if (bankStart < 0 || bankEnd <= bankStart) {
     const label = 'Full bank question ' + (i + 1);
     if (!q.q.trim()) errors.push(label + ': missing prompt.');
     if (q.choices.length !== 4 || q.choices.some(x => !x.trim())) errors.push(label + ': expected four non-empty choices.');
+    const normalizedChoices = q.choices.map(normalize);
+    if (new Set(normalizedChoices).size !== normalizedChoices.length) errors.push(label + ': duplicate answer choices.');
     if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) errors.push(label + ': invalid answer index.');
     else answerPositions[q.answer]++;
     const statedAnswer = q.explanation.match(/正解は([A-D])/);
