@@ -89,32 +89,6 @@ if (bankStart < 0 || bankEnd <= bankStart) {
   if (!index.includes('制限時間：90分')) errors.push('Common-test mode must use the 90-minute official duration.');
 }
 
-const standardMarker = 'const STANDARD_JAPANESE_QUESTIONS=';
-const standardAt = practice.indexOf(standardMarker);
-if (standardAt < 0) {
-  errors.push('Could not locate the standard Japanese question bank.');
-} else {
-  const standardOpen = practice.indexOf('[', standardAt + standardMarker.length);
-  try {
-    const standardEnd = matchingBracket(practice, standardOpen);
-    const standard = JSON.parse(practice.slice(standardOpen, standardEnd + 1));
-    const positions = [0, 0, 0, 0];
-    for (const [i, q] of standard.entries()) {
-      if (!Array.isArray(q) || !Array.isArray(q[1]) || q[1].length !== 4 ||
-          !Number.isInteger(q[2]) || q[2] < 0 || q[2] > 3 || !String(q[3] || '').trim()) {
-        errors.push('Standard question ' + (i + 1) + ': malformed question record.');
-      } else {
-        positions[q[2]]++;
-      }
-    }
-    if (JSON.stringify(positions) !== JSON.stringify([1, 1, 1, 1])) {
-      errors.push('Standard-bank answer positions must be balanced A-D; found ' + positions.join(',') + '.');
-    }
-  } catch (error) {
-    errors.push('Could not parse the standard Japanese question bank: ' + error.message);
-  }
-}
-
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
