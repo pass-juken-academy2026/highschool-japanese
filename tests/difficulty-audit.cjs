@@ -87,6 +87,14 @@ if (
   revisedStandardQuestion[1][revisedStandardQuestion[2]] !== "前の文で示した成果に対し、別の問題点を示す" ||
   !revisedStandardQuestion[3].includes("利用者は増えた")
 ) errors.push('Revised standard question: prompt, answer, or explanation mismatch.');
+const revisedStandardExampleQuestion = standard[0];
+if (
+  !revisedStandardExampleQuestion[0].includes("【標準・現代文／具体例の役割】") ||
+  !revisedStandardExampleQuestion[0].includes("地域の河川清掃") ||
+  revisedStandardExampleQuestion[0].includes("読書時間") ||
+  revisedStandardExampleQuestion[1][revisedStandardExampleQuestion[2]] !== "参加時間や経験に応じて役割を分け、負担を調整する方法を具体的に示す" ||
+  !revisedStandardExampleQuestion[3].includes("主張を具体化している")
+) errors.push('Revised standard example-function question: prompt, answer, or explanation mismatch.');
 const revisedStandardClassicalQuestion = standard[2];
 if (
   !revisedStandardClassicalQuestion[0].includes("【標準・古文／読解】") ||
