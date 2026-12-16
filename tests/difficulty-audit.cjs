@@ -104,6 +104,25 @@ if (
   !revisedStandardClassicalQuestion[3].includes("その言葉を受けて旅人は門の内にとどまった")
 ) errors.push('Revised standard classical reading question: prompt, answer, or explanation mismatch.');
 
+const advancedConditionQuestion = advanced[5];
+if (
+  !advancedConditionQuestion[0].includes("【応用・現代文／条件の論理】") ||
+  advancedConditionQuestion[1][advancedConditionQuestion[2]] !== "抽選の実施だけでは、申込者が定員を超えていたとは断定できない" ||
+  !advancedConditionQuestion[3].includes("条件の向きを逆にして")
+) errors.push('Advanced conditional-logic question: prompt, answer, or explanation mismatch.');
+const advancedMetricQuestion = advanced[8];
+if (
+  !advancedMetricQuestion[0].includes("【応用・現代文／指標の解釈】") ||
+  advancedMetricQuestion[1][advancedMetricQuestion[2]] !== "延べ参加回数の増加だけでは、利用者の実人数が1.5倍になったとはいえない" ||
+  !advancedMetricQuestion[3].includes("実人数を数えていない")
+) errors.push('Advanced metric-interpretation question: prompt, answer, or explanation mismatch.');
+const advancedAuxiliaryQuestion = advanced[9];
+if (
+  !advancedAuxiliaryQuestion[0].includes("【応用・古文／助動詞の識別】") ||
+  advancedAuxiliaryQuestion[1][advancedAuxiliaryQuestion[2]] !== "前の文は自発、後の文は受身" ||
+  !advancedAuxiliaryQuestion[3].includes("自発") ||
+  !advancedAuxiliaryQuestion[3].includes("受身")
+) errors.push('Advanced classical auxiliary-identification question: prompt, answer, or explanation mismatch.');
 if (basePositions.some(n=>n!==8)) errors.push('Base answer positions must be balanced 8 per option.');
 if (standardPositions.some(n=>n!==3)) errors.push('Standard pool answer positions must be balanced 3 per option.');
 if (JSON.stringify(advancedPositions)!==JSON.stringify([3,3,2,2])) errors.push('Advanced answer positions must be balanced 3/3/2/2.');
