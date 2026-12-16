@@ -69,6 +69,30 @@ if (bankStart < 0 || bankEnd <= bankStart) {
     cursor = end + 1;
   }
   if (questions.length !== 47) errors.push('Expected 47 questions in the full bank, found ' + questions.length + '.');
+  const discourseMarkerQuestion = questions[8];
+  if (
+    !discourseMarkerQuestion ||
+    !discourseMarkerQuestion.q.includes('「もちろん」') ||
+    !discourseMarkerQuestion.choices[discourseMarkerQuestion.answer].includes('疑い過ぎへの注意') ||
+    !discourseMarkerQuestion.explanation.includes('何でも疑い続けて')
+  ) errors.push('The first passage must test the discourse role of 「もちろん」.');
+
+  const literaryConnectorQuestion = questions[19];
+  if (
+    !literaryConnectorQuestion ||
+    !literaryConnectorQuestion.q.includes('「それでも」') ||
+    !literaryConnectorQuestion.choices[literaryConnectorQuestion.answer].includes('物語へ引き込まれた') ||
+    !literaryConnectorQuestion.explanation.includes('逆接')
+  ) errors.push('The literary passage must test the contrast expressed by 「それでも」.');
+
+  const classicalConditionalQuestion = questions[44];
+  if (
+    !classicalConditionalQuestion ||
+    !classicalConditionalQuestion.q.includes('「ば」が示す意味') ||
+    classicalConditionalQuestion.choices[classicalConditionalQuestion.answer] !== '条件' ||
+    !classicalConditionalQuestion.explanation.includes('条件')
+  ) errors.push('The classical Chinese passage must test the conditional meaning of 「ば」.');
+
   const revisedLibraryDataQuestion = questions[22];
   if (
     !revisedLibraryDataQuestion ||
