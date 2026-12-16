@@ -125,6 +125,45 @@ if (!index.includes('「道のかたはらに咲ける花」の「咲ける」�
 }
 
 
+const extraStart = index.indexOf('const JAPANESE_COMMON_EXTRA=');
+const extraEnd = index.indexOf('function rebalanceJapaneseCaseAnswers', extraStart);
+if (extraStart < 0 || extraEnd <= extraStart) {
+  errors.push('Could not locate the additional common-test question pool.');
+} else {
+  const commonSource = index.slice(bankStart, bankEnd) + index.slice(extraStart, extraEnd);
+  const allCommonQuestions = [];
+  let cursor = 0;
+  while ((cursor = commonSource.indexOf('{q:', cursor)) >= 0) {
+    const end = matchingBracket(commonSource, cursor);
+    const row = commonSource.slice(cursor, end + 1);
+    const qMatch = row.match(/q:"([^"]*)"/);
+    const aMatch = row.match(/a:([0-9]+)/);
+    const eMatch = row.match(/e:"([^"]*)"/);
+    const cAt = row.indexOf('c:[');
+    let choices = [];
+    if (cAt >= 0) {
+      const cOpen = row.indexOf('[', cAt);
+      const cEnd = matchingBracket(row, cOpen);
+      choices = [...row.slice(cOpen + 1, cEnd).matchAll(/"([^"]*)"/g)].map(m => m[1]);
+    }
+    allCommonQuestions.push({q:qMatch?qMatch[1]:'',answer:aMatch?Number(aMatch[1]):-1,explanation:eMatch?eMatch[1]:'',choices});
+    cursor = end + 1;
+  }
+  if (allCommonQuestions.length !== 84) errors.push('Expected 84 questions in the assembled common-test pool, found ' + allCommonQuestions.length + '.');
+  const allCommonSeen = new Set();
+  const normalizeAllCommon = value => String(value || '').normalize('NFKC').toLocaleLowerCase().replace(/[ 　、。！？「」『』（）()【】・,:：;；]/g, '');
+  for (const [i,q] of allCommonQuestions.entries()) {
+    const label = 'Assembled common-test question ' + (i + 1);
+    if (!q.q.trim()) errors.push(label + ': missing prompt.');
+    if (q.choices.length !== 4 || q.choices.some(x => !x.trim())) errors.push(label + ': expected four non-empty choices.');
+    if (new Set(q.choices.map(normalizeAllCommon)).size !== q.choices.length) errors.push(label + ': duplicate choices.');
+    if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) errors.push(label + ': invalid answer index.');
+    if (!q.explanation.trim()) errors.push(label + ': missing explanation.');
+    const prompt = normalizeAllCommon(q.q);
+    if (allCommonSeen.has(prompt)) errors.push(label + ': duplicate normalized prompt across the assembled pool.');
+    allCommonSeen.add(prompt);
+  }
+}
 const mockStart = index.indexOf('const JAPANESE_MOCK_CASES=');
 const mockEnd = index.indexOf('const JAPANESE_COMMON_EXTRA=', mockStart);
 if (mockStart < 0 || mockEnd <= mockStart) {
