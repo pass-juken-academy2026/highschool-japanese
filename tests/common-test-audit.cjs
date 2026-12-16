@@ -124,6 +124,59 @@ if (bankStart < 0 || bankEnd <= bankStart) {
 if (!index.includes('「道のかたはらに咲ける花」の「咲ける」の文法的説明は？') || !index.includes('存続の助動詞「り」の連体形「る」')) errors.push('Classical Japanese passage must test the morphology of 咲ける.');
 }
 
+
+const mockStart = index.indexOf('const JAPANESE_MOCK_CASES=');
+const mockEnd = index.indexOf('const JAPANESE_COMMON_EXTRA=', mockStart);
+if (mockStart < 0 || mockEnd <= mockStart) {
+  errors.push('Could not locate the mock-test question bank.');
+} else {
+  const mockBank = index.slice(mockStart, mockEnd);
+  const firstCaseStart = mockBank.indexOf('{title:');
+  const firstCaseEnd = firstCaseStart >= 0 ? matchingBracket(mockBank, firstCaseStart) : -1;
+  const firstCase = firstCaseEnd >= 0 ? mockBank.slice(firstCaseStart, firstCaseEnd + 1) : '';
+  if (!firstCase.includes('大問1　地域の居場所をつくる工夫')) {
+    errors.push('The first mock passage must use the distinct community-space topic.');
+  }
+  if (!firstCase.includes('地域を歩くとき') || !firstCase.includes('利用者の行動を観察')) {
+    errors.push('The first mock passage must include the community-space argument and its practical example.');
+  }
+  if (firstCase.includes('学習の成果を確かめるとき') || firstCase.includes('正解した数だけを見る')) {
+    errors.push('The first mock passage must not repeat the common-test learning-method passage.');
+  }
+  const mockQuestions = [];
+  let cursor = 0;
+  while ((cursor = mockBank.indexOf('{q:', cursor)) >= 0) {
+    const end = matchingBracket(mockBank, cursor);
+    const row = mockBank.slice(cursor, end + 1);
+    const qMatch = row.match(/q:"([^"]*)"/);
+    const aMatch = row.match(/a:([0-9]+)/);
+    const eMatch = row.match(/e:"([^"]*)"/);
+    const cAt = row.indexOf('c:[');
+    let choices = [];
+    if (cAt >= 0) {
+      const cOpen = row.indexOf('[', cAt);
+      const cEnd = matchingBracket(row, cOpen);
+      choices = [...row.slice(cOpen + 1, cEnd).matchAll(/"([^"]*)"/g)].map(m => m[1]);
+    }
+    mockQuestions.push({q:qMatch?qMatch[1]:'',answer:aMatch?Number(aMatch[1]):-1,explanation:eMatch?eMatch[1]:'',choices});
+    cursor = end + 1;
+  }
+  if (mockQuestions.length !== 20) errors.push('Expected 20 questions across the two mock-test passages.');
+  const mockSeen = new Set();
+  const normalizeMock = value => String(value || '').normalize('NFKC').toLocaleLowerCase().replace(/[ 　、。！？「」『』（）()【】・,:：;；]/g, '');
+  for (const [i,q] of mockQuestions.entries()) {
+    const label = 'Mock question ' + (i + 1);
+    if (!q.q.trim()) errors.push(label + ': missing prompt.');
+    if (q.choices.length !== 4 || q.choices.some(x => !x.trim())) errors.push(label + ': expected four non-empty choices.');
+    if (new Set(q.choices.map(normalizeMock)).size !== q.choices.length) errors.push(label + ': duplicate choices.');
+    if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) errors.push(label + ': invalid answer index.');
+    if (!q.explanation.trim()) errors.push(label + ': missing explanation.');
+    const prompt = normalizeMock(q.q);
+    if (mockSeen.has(prompt)) errors.push(label + ': duplicate normalized prompt.');
+    mockSeen.add(prompt);
+  }
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
