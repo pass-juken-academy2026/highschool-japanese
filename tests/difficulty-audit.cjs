@@ -62,6 +62,14 @@ const baseStandard = base.filter((q,i)=>!basicIndices.includes(i));
 const standardPool = [...baseStandard,...standard];
 const standardPositions = validateQuestions(standardPool,'Standard pool');
 const advancedPositions = validateQuestions(advanced,'Advanced');
+const allQuestionPools = [...base,...standard,...advanced];
+if (allQuestionPools.length !== 46) errors.push('Expected 46 unique questions across all difficulty pools.');
+const allPrompts = new Set();
+for (const [i,q] of allQuestionPools.entries()) {
+  const prompt = String(q[0]||'').normalize('NFKC').toLocaleLowerCase().replace(/[\\s　、。！？「」『』（）()【】・,:：;；]/g,'');
+  if (allPrompts.has(prompt)) errors.push('Question ' + (i+1) + ': duplicate prompt across difficulty pools.');
+  allPrompts.add(prompt);
+}
 if (basePositions.some(n=>n!==8)) errors.push('Base answer positions must be balanced 8 per option.');
 if (standardPositions.some(n=>n!==3)) errors.push('Standard pool answer positions must be balanced 3 per option.');
 if (JSON.stringify(advancedPositions)!==JSON.stringify([3,3,2,2])) errors.push('Advanced answer positions must be balanced 3/3/2/2.');
