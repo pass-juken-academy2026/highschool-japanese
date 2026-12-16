@@ -68,7 +68,7 @@ if (bankStart < 0 || bankEnd <= bankStart) {
     });
     cursor = end + 1;
   }
-  if (questions.length !== 47) errors.push('Expected 47 questions in the full bank, found ' + questions.length + '.');
+  if (questions.length !== 47) errors.push('Expected 47 initial literal questions, found ' + questions.length + '.');
   const discourseMarkerQuestion = questions[8];
   if (
     !discourseMarkerQuestion ||
