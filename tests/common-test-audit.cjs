@@ -150,6 +150,24 @@ if (extraStart < 0 || extraEnd <= extraStart) {
     cursor = end + 1;
   }
   if (allCommonQuestions.length !== 84) errors.push('Expected 84 questions in the assembled common-test pool, found ' + allCommonQuestions.length + '.');
+  const extraArrayOpen = index.indexOf('[', extraStart);
+  const extraArrayEnd = extraArrayOpen >= 0 ? matchingBracket(index, extraArrayOpen) : -1;
+  const extraCounts = [];
+  if (extraArrayEnd > extraArrayOpen) {
+    const extraOuter = index.slice(extraArrayOpen, extraArrayEnd + 1);
+    let scan = 1;
+    while (scan < extraOuter.length - 1) {
+      if (extraOuter[scan] === '[') {
+        const childEnd = matchingBracket(extraOuter, scan);
+        extraCounts.push([...extraOuter.slice(scan, childEnd + 1).matchAll(/\\{q:/g)].length);
+        scan = childEnd + 1;
+      } else scan++;
+    }
+  }
+  if (JSON.stringify(extraCounts) !== JSON.stringify([10,7,5,7,8])) {
+    errors.push('Expected common-test extension counts 10/7/5/7/8 by section; found ' + extraCounts.join('/'));
+  }
+
   const allCommonSeen = new Set();
   const normalizeAllCommon = value => String(value || '').normalize('NFKC').toLocaleLowerCase().replace(/[ 　、。！？「」『』（）()【】・,:：;；]/g, '');
   for (const [i,q] of allCommonQuestions.entries()) {
