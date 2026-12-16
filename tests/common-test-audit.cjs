@@ -182,6 +182,29 @@ if (mockStart < 0 || mockEnd <= mockStart) {
   if (firstCase.includes('学習の成果を確かめるとき') || firstCase.includes('正解した数だけを見る')) {
     errors.push('The first mock passage must not repeat the common-test learning-method passage.');
   }
+  const secondCaseStart = mockBank.indexOf('{title:', firstCaseEnd + 1);
+  const secondCaseEnd = secondCaseStart >= 0 ? matchingBracket(mockBank, secondCaseStart) : -1;
+  const secondCase = secondCaseEnd >= 0 ? mockBank.slice(secondCaseStart, secondCaseEnd + 1) : '';
+  if (!secondCase.includes('大問2　地域交流会の案内を読み解く')) {
+    errors.push('The second mock passage must use the event-schedule document.');
+  }
+  if (
+    !secondCase.includes('10:20〜11:00') ||
+    !secondCase.includes('13:10〜13:50') ||
+    !secondCase.includes('時間内自由入場')
+  ) errors.push('The mock event schedule must retain its published time and participation conditions.');
+  if (
+    !secondCase.includes('q:"小問4　講演Bの終了後、展示Cに移動して開始時から参加することは可能か？"') ||
+    !secondCase.includes('11時終了から11時10分開始までの10分')
+  ) errors.push('The mock schedule must test the 10-minute room-change condition.');
+  if (
+    !secondCase.includes('q:"小問7　体験講座Aの受付が始まる時刻は？",c:["9時40分","9時45分","10時00分","9時50分"],a:3') ||
+    !secondCase.includes('q:"小問8　体験講座Dの終了から講演Eの開始までの時間は？",c:["10分","20分","30分","40分"],a:0')
+  ) errors.push('The mock schedule must preserve the correct check-in and interval calculations.');
+  if (
+    !secondCase.includes('q:"小問9　時間の重なりがなく、会場移動の時間も確保して参加できる順序はどれか？"') ||
+    !secondCase.includes('"B→C→D"')
+  ) errors.push('The mock schedule must test an integrated feasible itinerary.');
   const mockQuestions = [];
   let cursor = 0;
   while ((cursor = mockBank.indexOf('{q:', cursor)) >= 0) {
