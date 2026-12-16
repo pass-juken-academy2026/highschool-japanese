@@ -87,6 +87,15 @@ if (
   revisedStandardQuestion[1][revisedStandardQuestion[2]] !== "前の文で示した成果に対し、別の問題点を示す" ||
   !revisedStandardQuestion[3].includes("利用者は増えた")
 ) errors.push('Revised standard question: prompt, answer, or explanation mismatch.');
+const revisedStandardClassicalQuestion = standard[2];
+if (
+  !revisedStandardClassicalQuestion[0].includes("【標準・古文／読解】") ||
+  !revisedStandardClassicalQuestion[0].includes("道ぬかるべし") ||
+  revisedStandardClassicalQuestion[0].includes("主語として") ||
+  revisedStandardClassicalQuestion[1][revisedStandardClassicalQuestion[2]] !== "主人が雨で道がぬかるむと伝え、しばらく待つよう勧めたため" ||
+  !revisedStandardClassicalQuestion[3].includes("その言葉を受けて旅人は門の内にとどまった")
+) errors.push('Revised standard classical reading question: prompt, answer, or explanation mismatch.');
+
 if (basePositions.some(n=>n!==8)) errors.push('Base answer positions must be balanced 8 per option.');
 if (standardPositions.some(n=>n!==3)) errors.push('Standard pool answer positions must be balanced 3 per option.');
 if (JSON.stringify(advancedPositions)!==JSON.stringify([3,3,2,2])) errors.push('Advanced answer positions must be balanced 3/3/2/2.');
