@@ -40,6 +40,14 @@ if (standard.length !== 4) errors.push('Expected four standard additions.');
 if (advanced.length !== 10) errors.push('Expected ten advanced questions including additions.');
 const levelCounts = { foundation: basicIndices.length, standard: base.length - basicIndices.length + standard.length, advanced: advanced.length };
 if (JSON.stringify(levelCounts) !== JSON.stringify({foundation:24,standard:12,advanced:10})) errors.push('Expected level pools 24/12/10.');
+const expectedBasicIndices = [0,1,2,4,7,8,9,10,11,12,13,14,15,16,21,22,23,24,25,26,27,28,29,30];
+if (JSON.stringify(basicIndices) !== JSON.stringify(expectedBasicIndices)) {
+  errors.push('Difficulty classification should keep direct kanbun phrase knowledge in foundation and promote proposal/data reasoning to standard.');
+}
+if (basicIndices.includes(3) || basicIndices.includes(5) || !basicIndices.includes(24) || !basicIndices.includes(28)) {
+  errors.push('Foundation/standard boundary calibration is missing.');
+}
+
 
 function validateQuestions(rows, name, answerIndex=2) {
   const positions = [0,0,0,0], seen = new Set();
@@ -104,6 +112,25 @@ if (
   !revisedStandardClassicalQuestion[3].includes("その言葉を受けて旅人は門の内にとどまった")
 ) errors.push('Revised standard classical reading question: prompt, answer, or explanation mismatch.');
 
+
+const standardCausativeQuestion = base[18];
+if (
+  !standardCausativeQuestion[0].includes("【標準・古文／主語と使役】") ||
+  standardCausativeQuestion[1][standardCausativeQuestion[2]] !== "女房が読み、帝が読ませた" ||
+  !standardCausativeQuestion[3].includes("使役表現")
+) errors.push('Standard classical causative/subject question: prompt, answer, or explanation mismatch.');
+const standardAuxiliaryQuestion = base[19];
+if (
+  !standardAuxiliaryQuestion[0].includes("【標準・古文／助動詞の組合せ】") ||
+  standardAuxiliaryQuestion[1][standardAuxiliaryQuestion[2]] !== "完了と推量" ||
+  !standardAuxiliaryQuestion[3].includes("完了の助動詞")
+) errors.push('Standard classical auxiliary-combination question: prompt, answer, or explanation mismatch.');
+const standardKeigoQuestion = base[20];
+if (
+  !standardKeigoQuestion[0].includes("【標準・古文／敬語の方向】") ||
+  standardKeigoQuestion[1][standardKeigoQuestion[2]] !== "「奉る」は帝を動作の向かう先として高める謙譲語、「御覧ず」は動作主の帝を高める尊敬語である" ||
+  !standardKeigoQuestion[3].includes("動作の向かう先")
+) errors.push('Standard classical honorific-direction question: prompt, answer, or explanation mismatch.');
 const advancedConditionQuestion = advanced[5];
 if (
   !advancedConditionQuestion[0].includes("【応用・現代文／条件の論理】") ||
