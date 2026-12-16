@@ -70,6 +70,17 @@ for (const [i,q] of allQuestionPools.entries()) {
   if (allPrompts.has(prompt)) errors.push('Question ' + (i+1) + ': duplicate prompt across difficulty pools.');
   allPrompts.add(prompt);
 }
+const revisedFoundationQuestions = [
+  ["【現代文・提案の把握】", "利用状況と利用者の声を踏まえ、設備を継続的に調整する", "利用者の声を聞き、日陰の位置や通路の幅も調整"],
+  ["【現代文・反例】", "電子書籍を使いながら、紙の本も読んでいる人がいる", "全称的な主張に対して"],
+  ["【現代文・資料読解】", "5月の貸出冊数が3か月の中で最も多い", "6月は5月より15冊少ない"]
+];
+for (const [i, [prompt, answer, explanation]] of revisedFoundationQuestions.entries()) {
+  const q = base[[3,4,6][i]];
+  if (!q[0].includes(prompt) || q[1][q[2]] !== answer || !q[3].includes(explanation)) {
+    errors.push('Revised foundation question ' + ([4,5,7][i]) + ': prompt, answer, or explanation mismatch.');
+  }
+}
 if (basePositions.some(n=>n!==8)) errors.push('Base answer positions must be balanced 8 per option.');
 if (standardPositions.some(n=>n!==3)) errors.push('Standard pool answer positions must be balanced 3 per option.');
 if (JSON.stringify(advancedPositions)!==JSON.stringify([3,3,2,2])) errors.push('Advanced answer positions must be balanced 3/3/2/2.');
