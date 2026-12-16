@@ -154,6 +154,7 @@ if (basePositions.some(n=>n!==8)) errors.push('Base answer positions must be bal
 if (standardPositions.some(n=>n!==3)) errors.push('Standard pool answer positions must be balanced 3 per option.');
 if (JSON.stringify(advancedPositions)!==JSON.stringify([3,3,2,2])) errors.push('Advanced answer positions must be balanced 3/3/2/2.');
 
+if (!practice.includes('本サイト内の学習段階の目安') || !practice.includes('複数の文章・資料を関連付ける') || !practice.includes('共通テスト型演習')) errors.push('Difficulty labels must be distinguished from official entrance-exam difficulty and format.');
 if (!practice.includes('selected.length<count') || !practice.includes('refill')) errors.push('No-repeat rotation should refill to maintain fixed quiz length.');
 if (!index.includes('function rebalanceJapaneseDbAnswers') || !index.includes('rebalanceJapaneseDbAnswers();')) errors.push('Main Japanese bank answer balancing is missing.');
 if (!index.includes('function rebalanceJapaneseCaseAnswers') || !index.includes('rebalanceJapaneseCaseAnswers(JAPANESE_COMMON_CASES)') || !index.includes('rebalanceJapaneseCaseAnswers(JAPANESE_MOCK_CASES)')) errors.push('Common/mock case answer balancing is missing.');
