@@ -89,6 +89,7 @@ if (bankStart < 0 || bankEnd <= bankStart) {
   }
   if (Math.max(...answerPositions) - Math.min(...answerPositions) > 1) errors.push('Full-bank answer positions must be balanced A-D; found ' + answerPositions.join(','));
   if (!index.includes('制限時間：90分')) errors.push('Common-test mode must use the 90-minute official duration.');
+if (!index.includes('「道のかたはらに咲ける花」の「咲ける」の文法的説明は？') || !index.includes('存続の助動詞「り」の連体形「る」')) errors.push('Classical Japanese passage must test the morphology of 咲ける.');
 }
 
 if (errors.length) {
