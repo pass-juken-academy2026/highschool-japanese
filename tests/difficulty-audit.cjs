@@ -81,6 +81,12 @@ for (const [i, [prompt, answer, explanation]] of revisedFoundationQuestions.entr
     errors.push('Revised foundation question ' + ([4,5,7][i]) + ': prompt, answer, or explanation mismatch.');
   }
 }
+const revisedStandardQuestion = standard[1];
+if (
+  !revisedStandardQuestion[0].includes("【標準・現代文／論理展開】") ||
+  revisedStandardQuestion[1][revisedStandardQuestion[2]] !== "前の文で示した成果に対し、別の問題点を示す" ||
+  !revisedStandardQuestion[3].includes("利用者は増えた")
+) errors.push('Revised standard question: prompt, answer, or explanation mismatch.');
 if (basePositions.some(n=>n!==8)) errors.push('Base answer positions must be balanced 8 per option.');
 if (standardPositions.some(n=>n!==3)) errors.push('Standard pool answer positions must be balanced 3 per option.');
 if (JSON.stringify(advancedPositions)!==JSON.stringify([3,3,2,2])) errors.push('Advanced answer positions must be balanced 3/3/2/2.');
