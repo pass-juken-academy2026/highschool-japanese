@@ -69,6 +69,14 @@ if (bankStart < 0 || bankEnd <= bankStart) {
     cursor = end + 1;
   }
   if (questions.length !== 47) errors.push('Expected 47 questions in the full bank, found ' + questions.length + '.');
+  const revisedLibraryDataQuestion = questions[22];
+  if (
+    !revisedLibraryDataQuestion ||
+    !revisedLibraryDataQuestion.q.includes('静かな席を希望した人数') ||
+    revisedLibraryDataQuestion.choices[revisedLibraryDataQuestion.answer] !== '24人' ||
+    !revisedLibraryDataQuestion.explanation.includes('72−48＝24人')
+  ) errors.push('Library survey question must test the difference between 72 and 48 respondents.');
+
   const seen = new Set();
   const answerPositions = [0, 0, 0, 0];
   const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase().replace(/[ 　、。！？「」『』（）()【】・,:：;；]/g, '');
