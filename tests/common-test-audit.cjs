@@ -161,7 +161,22 @@ if (extraStart < 0 || extraEnd <= extraStart) {
     if (!q.explanation.trim()) errors.push(label + ': missing explanation.');
     const prompt = normalizeAllCommon(q.q);
     if (allCommonSeen.has(prompt)) errors.push(label + ': duplicate normalized prompt across the assembled pool.');
+
     allCommonSeen.add(prompt);
+  }
+  const calibratedItems = [
+    { prompt: '二つの報告書が同じ調査結果を引用している', answer: '独立した根拠が二つあるとは数えず、元の調査を確認する', explanation: '根拠の独立性' },
+    { prompt: 'この小説の語り方について', answer: '三人称で語られ、真帆の迷いや考えを中心に描いている', explanation: '三人称' },
+    { prompt: '静かな席と相談できる席の希望割合の差', answer: '20ポイント', explanation: '60−40＝20ポイント' },
+    { prompt: '「思ひ出で」の説明として', answer: '動詞「思ひ出づ」の連用形', explanation: '下二段活用' },
+    { prompt: '「子曰はく」の意味として', answer: '先生がおっしゃるには', explanation: '孔子の言葉' },
+    { prompt: '「可以為師矣」の「可以」が表す意味', answer: '〜することができる', explanation: '可能' }
+  ];
+  for (const item of calibratedItems) {
+    const found = allCommonQuestions.find(q => q.q.includes(item.prompt));
+    if (!found || found.choices[found.answer] !== item.answer || !found.explanation.includes(item.explanation)) {
+      errors.push('Difficulty/skill calibration regression: ' + item.prompt);
+    }
   }
 }
 const mockStart = index.indexOf('const JAPANESE_MOCK_CASES=');
