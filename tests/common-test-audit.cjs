@@ -159,7 +159,7 @@ if (extraStart < 0 || extraEnd <= extraStart) {
     while (scan < extraOuter.length - 1) {
       if (extraOuter[scan] === '[') {
         const childEnd = matchingBracket(extraOuter, scan);
-        extraCounts.push([...extraOuter.slice(scan, childEnd + 1).matchAll(/\\{q:/g)].length);
+        extraCounts.push([...extraOuter.slice(scan, childEnd + 1).matchAll(/\{q:/g)].length);
         scan = childEnd + 1;
       } else scan++;
     }
