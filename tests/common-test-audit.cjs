@@ -188,7 +188,9 @@ if (extraStart < 0 || extraEnd <= extraStart) {
     { prompt: '静かな席と相談できる席の希望割合の差', answer: '20ポイント', explanation: '60−40＝20ポイント' },
     { prompt: '「思ひ出で」の説明として', answer: '動詞「思ひ出づ」の連用形', explanation: '下二段活用' },
     { prompt: '「子曰はく」の意味として', answer: '先生がおっしゃるには', explanation: '孔子の言葉' },
-    { prompt: '「可以為師矣」の「可以」が表す意味', answer: '〜することができる', explanation: '可能' }
+    { prompt: '「可以為師矣」の「可以」が表す意味', answer: '〜することができる', explanation: '可能' },
+    { prompt: '真帆が主人公の選択について、もう一度場面を確かめたくなった理由', answer: '選ばなかった道にも理由があったのではと考えたから', explanation: '選ばなかった道にも理由' },
+    { prompt: '「日も傾きぬれば」の「ぬ」の文法的説明', answer: '完了の助動詞「ぬ」の已然形', explanation: '已然形' }
   ];
   for (const item of calibratedItems) {
     const found = allCommonQuestions.find(q => q.q.includes(item.prompt));
